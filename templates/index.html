@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Expense Tracker</h1>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>Add New Expense</h2>
+                <form action="/add" method="POST">
+                    <input type="text" name="name" placeholder="Expense Name (e.g., Lunch)" required>
+                    <input type="number" name="amount" placeholder="Amount (₹)" step="0.01" required>
+                    
+                    <select name="category">
+                        <option value="🍟 Food">🍟 Food</option>
+                        <option value="🏠 Home">🏠 Home</option>
+                        <option value="💼 Work">💼 Work</option>
+                        <option value="🎉 Entertainment">🎉 Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    
+                    <button type="submit">Log Expense</button>
+                </form>
+                <h2>Remove Expense</h2>
+                <form action="/remove" method="POST">
+                    <input type="number" name="id" placeholder="Expense ID" required>
+                    <button type="submit">Remove Expense</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Budget Summary</h2>
+                
+                <div class="budget-item">
+                    <span class="budget-label">Monthly Budget:</span>
+                    <span class="budget-value">₹{{ "%.2f"|format(budget) }}</span>
+                </div>
+                
+                <div class="budget-item">
+                    <span class="budget-label">Total Expenses:</span>
+                    <span class="budget-value negative">₹{{ "%.2f"|format(total_expenses) }}</span>
+                </div>
+                
+                <div class="budget-item">
+                    <span class="budget-label">Remaining Budget:</span>
+                    <span class="budget-value positive">₹{{ "%.2f"|format(remaining_budget) }}</span>
+                </div>
+                
+                <div class="budget-item">
+                    <span class="budget-label">Daily Budget (Rest of Month):</span>
+                    <span class="budget-value positive">₹{{ "%.2f"|format(daily_budget) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Transaction History</h2>
+            <ul class="expense-list">
+                {% for exp in expenses %}
+                    <li class="expense-item">
+                        <div class="expense-info">
+                            <span class="expense-name">{{ exp['name'] }}</span>
+                            <span class="expense-category">{{ exp['category'] }}</span>
+                        </div>
+                        <span class="expense-amount">- ₹{{ "%.2f"|format(exp['amount']) }}</span>
+                    </li>
+                {% else %}
+                    <li class="expense-item" style="justify-content: center; color: var(--text-muted);">
+                        No expenses logged yet. Start tracking!
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
